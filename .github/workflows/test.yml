@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  formula:
+    name: Formula
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      # Checks this repo out as the tap
+      - uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+
+      - name: Style
+        run: brew style datalegion-ai/tap
+
+      - name: Audit
+        run: brew audit --strict --online --tap datalegion-ai/tap
+
+      - name: Install
+        run: brew install --build-from-source datalegion-ai/tap/datalegion-cli
+
+      - name: Test
+        run: brew test datalegion-ai/tap/datalegion-cli
