@@ -22,6 +22,14 @@ jobs:
       # Checks this repo out as the tap
       - uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.x"
+
+      - name: Check formatting
+        run: git ls-files -z '*.md' | xargs -0 uvx --from mdformat==1.0.0 --with mdformat-gfm==1.0.0 mdformat --number --check
+
       - name: Style
         run: brew style datalegion-ai/tap
 
