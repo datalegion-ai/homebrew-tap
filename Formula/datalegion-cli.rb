@@ -1,8 +1,8 @@
 class DatalegionCli < Formula
   desc "CLI for the Data Legion API - agent-friendly, fully async"
   homepage "https://www.datalegion.ai"
-  url "https://files.pythonhosted.org/packages/dc/d1/f63f4e843239b88413df9a6b9c91899367a74a4c083a6a03d7305752dea4/datalegion_cli-1.10.3.tar.gz"
-  sha256 "6a8f2ea8397697eeadb286117542b7c8c52aa233c885e3e811a4926284e62e28"
+  url "https://files.pythonhosted.org/packages/24/a0/f43f7556ae713f4646f0d871c4e8c0c42c001a64f595f8691c6fd5f6b6d4/datalegion_cli-1.10.4.tar.gz"
+  sha256 "a0dca3ca582694fed814d9a9ba0775bace878d1a1d823b7153cc22fad580a684"
   license "MIT"
 
   depends_on "python@3.15"
