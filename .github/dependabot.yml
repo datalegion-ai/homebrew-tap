@@ -9,6 +9,9 @@ updates:
       timezone: "America/Los_Angeles"
     cooldown:
       default-days: 1
+    labels:
+      - "dependencies"
+      - "github-actions"
     commit-message:
       prefix: "chore(deps)"
     groups:
